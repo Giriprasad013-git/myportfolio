@@ -1258,7 +1258,7 @@ section:first-of-type {
         <ul class="exp-list">
           <li><strong>High-Concurrency Multiplayer Engines:</strong> Architected reusable C#/.NET Core and WebSocket backends powering 9+ real-money Poker, Rummy, and Teen Patti variants with isolated room turn-serialization and Redis-backed state sync.</li>
           <li><strong>Idempotent Payment &amp; Webhook Pipelines:</strong> Built fault-tolerant Stripe payment flows using unique idempotency keys, transactional DB locks, and strict state machines to prevent duplicate wallet credits under network retries.</li>
-          <li><strong>Platform &amp; AI Tooling:</strong> Upgraded the backend codebase from .NET 8 to .NET 10, set the REST/WebSocket API templates used across production titles, and built an internal AI assistant on the Claude API with MCP tools.</li>
+          <li><strong>Platform &amp; AI Tooling:</strong> Upgraded the backend codebase from .NET 8 to .NET 10, set the REST/WebSocket API templates used across production titles, and built an internal AI assistant on the Claude API that answers from company data through access-controlled tool calls.</li>
           <li><strong>Infrastructure &amp; Cost Reduction:</strong> Engineered a custom matchmaking layer over PlayFab primitives and deployed containerized services on Docker, Kubernetes, and AWS GameLift.</li>
         </ul>
       </div>
@@ -1286,13 +1286,15 @@ section:first-of-type {
             <span class="work-tag">Founder · Built with AI coding tools</span>
           </div>
           <p class="work-summary">
-            An automated WCAG&nbsp;2.2 accessibility scanner that <em>scans behind login screens</em> and checks pull requests through a <em>GitHub App</em>. I built it with AI coding assistants writing most of the code — its React front end and Python back end are outside my core stack — while I decided what to build, reviewed the work, and keep it running in production. Live with 27 GitHub App installations covering 850+ repositories, 220+ pull-request checks at a 3.9&nbsp;s median, 650+ monthly visitors, and 140+ scans by outside users in the last 90 days.
+            An automated WCAG&nbsp;2.2 accessibility scanner that <em>scans behind login screens</em> and checks pull requests through a <em>GitHub App</em>. I built it with AI coding assistants writing most of the code — its Next.js front end and Python back end are outside my core stack — while I decided what to build, reviewed the work, and keep it running in production. Live with 27 GitHub App installations covering 850+ repositories, 220+ pull-request checks at a 3.9&nbsp;s median, 650+ monthly visitors, and 140+ scans by outside users in the last 90 days.
           </p>
           <div class="work-meta">
-            <span>React · FastAPI</span>
-            <span>Redis job queue · MongoDB Atlas</span>
-            <span>Playwright · Chromium worker</span>
-            <span>GitHub App</span>
+            <span>Next.js · FastAPI</span>
+            <span>Playwright · axe-core</span>
+            <span>Redis queue · MongoDB Atlas</span>
+            <span>Railway · Vercel · Cloudflare R2</span>
+            <span>Steel · Resend · Dodo Payments</span>
+            <span>GitHub App · GitHub Action</span>
             <span>40 of 55 WCAG 2.2 A/AA criteria automated</span>
           </div>
 
@@ -1310,10 +1312,11 @@ section:first-of-type {
             </button>
             <div class="work-story-content">
               <div class="work-story-inner">
-                <p>Most accessibility tools break the moment a page sits behind authentication or client-side routing. ADAGuard.io handles that: paste a URL or configure session auth, and the crawler walks the internal flows and produces a DOM-level <strong>WCAG 2.2</strong> compliance report.</p>
+                <p>Most accessibility tools break the moment a page sits behind authentication or client-side routing. ADAGuard.io handles that: paste a URL, or log in once yourself in a remote browser, and the crawler walks the internal pages and produces a DOM-level <strong>WCAG 2.2</strong> report.</p>
                 <p>Each scan runs headless Chromium through Playwright with <strong>axe-core plus 21 custom checkers</strong> validated against the W3C ACT Rules — automating <strong>40 of the 55 WCAG 2.2 A/AA criteria</strong>, fully or partly. The rest need a person, and the report says so. A single-page check takes about 12&nbsp;s at the median.</p>
-                <p>The first version launched the browser inside the API process and broke under production container limits, so scanning moved to an <strong>asynchronous pipeline</strong>: the REST API enqueues jobs on a <strong>Redis queue</strong>, a separate Chromium worker service on Railway runs them, and results land in MongoDB Atlas with reports in Cloudflare R2; the website runs on Vercel. Steel handles interactive login capture for authenticated scans.</p>
-                <p>A <strong>GitHub App</strong> checks pull requests automatically and posts the results back — 220+ checks so far with a 3.9&nbsp;s median turnaround. Subscription billing runs on Dodo Payments, and there is a public REST API.</p>
+                <p>The first version launched the browser inside the API process and broke under production container limits, so scanning moved to an <strong>asynchronous pipeline</strong>: the <strong>FastAPI</strong> service enqueues jobs on a <strong>Redis queue</strong>, a separate scan worker on Railway runs them, and progress streams back over Socket.IO. Results are stored in MongoDB Atlas, with scan bodies and screenshots in Cloudflare R2. The website and app are <strong>Next.js</strong> on Vercel, with a Vite/React admin panel beside them.</p>
+                <p>For scans behind a login, the user signs in themselves in a remote browser (<strong>Steel Cloud</strong>); ADAGuard captures the session, stores it encrypted, and never sees a password.</p>
+                <p>A <strong>GitHub App</strong> checks pull requests automatically and posts the results back — 220+ checks so far with a 3.9&nbsp;s median turnaround. There is also a GitHub Action for CI and a public REST API. Billing runs on Dodo Payments, email on Resend, and an admin MCP server lets Claude read product metrics.</p>
                 <p><strong>How it was built:</strong> AI coding assistants wrote most of the code. My part was deciding what to build, directing and reviewing the AI's work, testing it, and keeping the service running in production.</p>
               </div>
             </div>
@@ -1327,14 +1330,15 @@ section:first-of-type {
         <div class="work-body">
           <div class="work-head">
             <h3>Internal AI Assistant</h3>
-            <span class="work-tag">GenAI · Claude API + MCP</span>
+            <span class="work-tag">GenAI · Claude API + Tool Calling</span>
           </div>
           <p class="work-summary">
-            An AI assistant built into the company’s <em>internal employee management software</em>, answering questions over company data through an <em>MCP tool layer</em> instead of raw database access.
+            An AI assistant built into the company’s <em>internal employee management software</em>, answering questions from <em>real company data</em> through <em>access-controlled tool calls</em> instead of raw database access.
           </p>
           <div class="work-meta">
             <span>Claude API</span>
-            <span>MCP Tools</span>
+            <span>Tool Calling</span>
+            <span>Access Control</span>
             <span>OpenRouter</span>
             <span>OpenAI-format Bridge</span>
           </div>
@@ -1346,7 +1350,7 @@ section:first-of-type {
             </button>
             <div class="work-story-content">
               <div class="work-story-inner">
-                <p>The model doesn’t touch the database directly. I exposed company data through <strong>MCP tools</strong>: the model decides which tool to call, the backend runs it, and the result goes back to the model to form the answer.</p>
+                <p>The model doesn’t touch the database directly. I built a <strong>layer of database functions</strong> and gave them to the model as <strong>tools</strong>: the model decides which function to call, the backend runs it, and the result goes back to the model to form the answer. Access is controlled, so the assistant can only reach the data it is allowed to.</p>
                 <p>I also wrote a <strong>provider-bridging layer</strong> that normalizes OpenAI-compatible requests and responses across the Claude API and OpenRouter, so switching models is a configuration change, not a rewrite. The assistant works end to end inside the internal tool; it isn’t in active daily use yet.</p>
               </div>
             </div>
@@ -1359,7 +1363,7 @@ section:first-of-type {
         <div class="work-num">03</div>
         <div class="work-body">
           <div class="work-head">
-            <h3>Idempotent Payment &amp; Webhook Pipeline</h3>
+            <h3>Payment &amp; Webhook Pipeline</h3>
             <span class="work-tag">FinTech · Real-Money Core</span>
           </div>
           <p class="work-summary">
@@ -1367,7 +1371,6 @@ section:first-of-type {
           </p>
           <div class="work-meta">
             <span>C# / .NET Core</span>
-            <span>Node.js</span>
             <span>Transactional DB Locks</span>
             <span>Redis</span>
             <span>Stripe Webhooks</span>
@@ -1405,7 +1408,7 @@ section:first-of-type {
             <span>WebSockets</span>
             <span>Redis</span>
             <span>PlayFab</span>
-            <span>Docker · K8s</span>
+            <span>Docker</span>
           </div>
 
           <div class="work-story">
@@ -1439,7 +1442,7 @@ section:first-of-type {
             <span>MySQL · Dapper</span>
             <span>Redis</span>
             <span>JWT</span>
-            <span>Docker · AWS Lambda</span>
+            <span>Docker</span>
           </div>
 
           <div class="work-story">
@@ -1466,7 +1469,7 @@ section:first-of-type {
             <span class="work-tag">End-to-End · 3-Day Sprint</span>
           </div>
           <p class="work-summary">
-            A complete casino slot game — <em>client renderer and RNG backend, end to end</em> — spec-driven and shipped in <em>three days</em> using AI-assisted workflows alongside automated PSD layer extraction.
+            A complete casino slot game — <em>client renderer and RNG backend, end to end</em> — spec-driven and shipped in <em>three days</em>.
           </p>
           <div class="work-meta">
             <span>Node.js · TypeScript</span>
@@ -1484,7 +1487,6 @@ section:first-of-type {
             <div class="work-story-content">
               <div class="work-story-inner">
                 <p>Front-loaded the specification: locked down every reel state, paytable rule, RTP math table, and server message contract before generating implementation code.</p>
-                <p>When art arrived as a multi-layer Photoshop file, I wrote a Node script to parse and export named PSD layers directly into the asset pipeline and wired them into the Canvas 2D renderer — shipping the playable build end-to-end in 72 hours.</p>
               </div>
             </div>
           </div>
@@ -1624,7 +1626,7 @@ section:first-of-type {
         <h4>AI engineering</h4>
         <ul>
           <li><span>LLM integrations</span><span class="note">Claude API, OpenRouter</span></li>
-          <li><span>Custom MCP servers</span><span class="note">Tool layers over company data</span></li>
+          <li><span>Tool calling</span><span class="note">Access-controlled database function tools</span></li>
           <li><span>RAG</span><span class="note">Retrieval-augmented generation</span></li>
           <li><span>Claude Code &amp; Playwright</span><span class="note">AI-assisted development, browser automation</span></li>
         </ul>
@@ -1682,7 +1684,7 @@ section:first-of-type {
       <div>
         <div class="num">03</div>
         <h4>GenAI Engineering</h4>
-        <p>Learning the full GenAI stack — RAG, embeddings and chunking, vector databases, LangChain and LangGraph — on top of the MCP tool work from the internal assistant.</p>
+        <p>Learning the full GenAI stack — RAG, embeddings and chunking, vector databases, LangChain and LangGraph — on top of the tool-calling work from the internal assistant.</p>
       </div>
     </div>
   </section>
