@@ -1,0 +1,1833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giriprasad Patil — Backend Engineer &amp; SaaS Builder</title>
+<meta name="description" content="Software Engineer II (backend) in Bengaluru with 3.3+ years building C#/.NET systems, real-time multiplayer servers, and ADAGuard.io.">
+<meta property="og:title" content="Giriprasad Patil — Backend Engineer &amp; SaaS Builder">
+<meta property="og:description" content="3.3+ years in C#/.NET, Redis, and AWS. Founder of ADAGuard.io.">
+<meta property="og:type" content="website">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   Giriprasad Patil — Portfolio (Updated Nov 2026)
+   Quiet editorial: warm paper, serif accents, generous space
+   ============================================================ */
+
+:root {
+  --bg: #f3eee5;
+  --bg-soft: #ebe5d8;
+  --fg: #1a1814;
+  --fg-soft: #423d34;
+  --muted: #807a6e;
+  --line: rgba(26, 24, 20, 0.12);
+  --line-soft: rgba(26, 24, 20, 0.06);
+  --topbar-bg: rgba(243, 238, 229, 0.78);
+  --grain: rgba(26, 24, 20, 0.025);
+  --accent: #b94a2c;
+  --accent-soft: rgba(185, 74, 44, 0.12);
+
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "Geist", -apple-system, BlinkMacSystemFont, "Helvetica Neue", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --max: 1080px;
+  --pad-x: clamp(24px, 5vw, 64px);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root[data-theme="ink"] {
+  --bg: #15140f;
+  --bg-soft: #1f1d17;
+  --fg: #ece5d5;
+  --fg-soft: #bab2a0;
+  --muted: #857f6f;
+  --line: rgba(236, 229, 213, 0.14);
+  --line-soft: rgba(236, 229, 213, 0.07);
+  --topbar-bg: rgba(21, 20, 15, 0.78);
+  --grain: rgba(236, 229, 213, 0.03);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+html, body, .topbar {
+  transition: background-color 0.4s var(--ease), color 0.4s var(--ease);
+}
+
+/* Subtle paper grain */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background-image: radial-gradient(var(--grain) 1px, transparent 1px);
+  background-size: 3px 3px;
+  opacity: 0.6;
+  mix-blend-mode: multiply;
+}
+
+:root[data-theme="ink"] body::before {
+  mix-blend-mode: screen;
+  opacity: 0.45;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ============================================================
+   Layout
+   ============================================================ */
+
+.shell {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--pad-x);
+  position: relative;
+  z-index: 2;
+}
+
+section {
+  padding: clamp(76px, 11vh, 132px) 0;
+  border-top: 1px solid var(--line);
+}
+
+section:first-of-type {
+  border-top: none;
+}
+
+/* ============================================================
+   Top nav
+   ============================================================ */
+
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  backdrop-filter: blur(10px) saturate(1.2);
+  -webkit-backdrop-filter: blur(10px) saturate(1.2);
+  background: var(--topbar-bg);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.4s var(--ease), background 0.4s var(--ease);
+}
+
+.topbar.scrolled {
+  border-bottom-color: var(--line);
+}
+
+.topbar-inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 16px var(--pad-x);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-serif);
+  font-size: 20px;
+  letter-spacing: -0.01em;
+}
+
+.brand-mark {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--fg);
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.brand-mark::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  border-radius: 50%;
+  transform: translateX(-50%);
+  transition: transform 0.6s var(--ease);
+}
+
+.brand:hover .brand-mark::after {
+  transform: translateX(0);
+}
+
+.nav-wrap {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.nav {
+  display: flex;
+  gap: 24px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.nav a {
+  position: relative;
+  padding: 4px 0;
+  transition: color 0.3s var(--ease);
+}
+
+.nav a:hover,
+.nav a.active {
+  color: var(--fg);
+}
+
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 100%;
+  bottom: -2px;
+  height: 1px;
+  background: var(--fg);
+  transition: right 0.5s var(--ease);
+}
+
+.nav a.active::after,
+.nav a:hover::after {
+  right: 0;
+}
+
+.theme-btn {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 5px 11px;
+  cursor: pointer;
+  transition: color 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+
+.theme-btn:hover {
+  color: var(--fg);
+  border-color: var(--fg);
+}
+
+@media (max-width: 720px) {
+  .nav {
+    display: none;
+  }
+}
+
+/* ============================================================
+   Hero
+   ============================================================ */
+
+.hero {
+  padding-top: clamp(132px, 20vh, 188px);
+  padding-bottom: clamp(76px, 12vh, 132px);
+  border-top: none;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 26px;
+}
+
+.eyebrow .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #2c8a4e;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.eyebrow .dot::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 1px solid #2c8a4e;
+  opacity: 0.5;
+  animation: ping 2.4s var(--ease) infinite;
+}
+
+@keyframes ping {
+  0% { transform: scale(0.8); opacity: 0.7; }
+  100% { transform: scale(2); opacity: 0; }
+}
+
+.hero h1 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(54px, 9.5vw, 114px);
+  line-height: 0.94;
+  letter-spacing: -0.025em;
+  margin: 0 0 28px;
+}
+
+.hero h1 .it {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.hero-lede {
+  font-family: var(--font-serif);
+  font-size: clamp(22px, 2.5vw, 29px);
+  line-height: 1.36;
+  color: var(--fg-soft);
+  max-width: 760px;
+  margin: 0 0 36px;
+  letter-spacing: -0.005em;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+  margin-bottom: 40px;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  background: var(--fg);
+  color: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: 4px;
+  transition: background 0.3s var(--ease), transform 0.3s var(--ease);
+}
+
+.btn-primary:hover {
+  background: var(--accent);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border: 1px solid var(--line);
+  color: var(--fg);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: 4px;
+  transition: border-color 0.3s var(--ease), color 0.3s var(--ease);
+}
+
+.btn-secondary:hover {
+  border-color: var(--fg);
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+  font-size: 13px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+}
+
+.hero-meta .pair {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.hero-meta .pair span:first-child {
+  color: var(--fg);
+}
+
+/* Reveal */
+.reveal-word {
+  display: inline-block;
+  vertical-align: bottom;
+  clip-path: inset(-0.05em -0.15em -0.02em -0.05em);
+}
+.reveal-word > span {
+  display: inline-block;
+  transform: translateY(110%);
+  transition: transform 1.1s var(--ease);
+}
+.loaded .reveal-word > span {
+  transform: translateY(0);
+}
+.reveal-word:nth-child(1) > span { transition-delay: 0.05s; }
+.reveal-word:nth-child(2) > span { transition-delay: 0.18s; }
+
+/* ============================================================
+   Section heading
+   ============================================================ */
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 52px;
+}
+
+.section-head .label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.section-head h2 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(34px, 4.5vw, 52px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin: 0;
+  max-width: 740px;
+}
+
+.section-head h2 .it {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.section-head .count {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .section-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 36px;
+  }
+}
+
+/* ============================================================
+   Now & Experience
+   ============================================================ */
+
+.now-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(36px, 6vw, 80px);
+  align-items: start;
+}
+
+@media (max-width: 760px) {
+  .now-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+.now-grid p {
+  font-family: var(--font-serif);
+  font-size: clamp(20px, 2vw, 24px);
+  line-height: 1.42;
+  color: var(--fg-soft);
+  margin: 0 0 20px;
+}
+
+.now-grid p:last-child {
+  margin-bottom: 0;
+}
+
+.exp-card {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+}
+
+@media (max-width: 760px) {
+  .exp-card {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+.exp-meta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.exp-meta .period {
+  color: var(--fg);
+  font-weight: 500;
+}
+
+.exp-body h3 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(28px, 3.2vw, 36px);
+  line-height: 1.12;
+  margin: 0 0 6px;
+}
+
+.exp-body .company {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--accent);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.exp-list {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--fg-soft);
+  font-size: 15.5px;
+  line-height: 1.68;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.exp-list strong {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+/* ============================================================
+   Selected work — featured cards
+   ============================================================ */
+
+.work-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.work {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: clamp(20px, 4vw, 56px);
+  padding: 46px 0;
+  border-top: 1px solid var(--line);
+  position: relative;
+}
+
+.work:first-child {
+  border-top: none;
+  padding-top: 8px;
+}
+
+.work::before {
+  content: "";
+  position: absolute;
+  left: -12px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--accent);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.6s var(--ease);
+}
+
+.work:hover::before {
+  transform: scaleY(1);
+}
+
+.work-num {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+  padding-top: 8px;
+}
+
+.work-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.work-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.work h3 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(28px, 3.2vw, 38px);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+
+.work-tag {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.work-summary {
+  font-size: 16.5px;
+  line-height: 1.65;
+  color: var(--fg-soft);
+  max-width: 700px;
+  margin: 0;
+}
+
+.work-summary em {
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-weight: 600;
+  font-size: 1em;
+  color: var(--fg);
+  background-image: linear-gradient(transparent 62%, var(--accent-soft) 62%, var(--accent-soft) 92%, transparent 92%);
+  padding: 0 2px;
+  border-radius: 1px;
+}
+
+.work-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 0;
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.work-meta span {
+  position: relative;
+  padding: 0 14px;
+}
+.work-meta span:first-child { padding-left: 0; }
+.work-meta span:not(:last-child)::after {
+  content: "·";
+  position: absolute;
+  right: 4px;
+  color: var(--line);
+}
+
+.work-links-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: center;
+  margin-top: 6px;
+}
+
+.work-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-family: var(--font-mono);
+  color: var(--accent);
+  position: relative;
+}
+
+.work-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(1);
+  transform-origin: right;
+  transition: transform 0.5s var(--ease);
+}
+
+.work-link:hover::after {
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.work-link .arrow {
+  display: inline-block;
+  transition: transform 0.4s var(--ease);
+}
+
+.work-link:hover .arrow {
+  transform: translate(2px, -2px);
+}
+
+/* Expandable story */
+.work-story {
+  margin-top: 4px;
+}
+
+.work-story-toggle {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 6px 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: color 0.3s var(--ease);
+}
+
+.work-story-toggle:hover {
+  color: var(--fg);
+}
+
+.work-story-toggle .chev {
+  display: inline-block;
+  width: 14px;
+  height: 1px;
+  background: currentColor;
+  position: relative;
+  transition: transform 0.4s var(--ease);
+}
+
+.work-story-toggle .chev::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  transform: rotate(90deg);
+  transition: transform 0.4s var(--ease);
+}
+
+.work-story[open] .work-story-toggle .chev::after {
+  transform: rotate(0deg);
+}
+
+.work-story-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.7s var(--ease);
+}
+
+.work-story[open] .work-story-content {
+  max-height: 1400px;
+}
+
+.work-story-inner {
+  padding: 16px 0 4px;
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: var(--fg-soft);
+}
+
+.work-story-inner strong {
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.work-story-inner p {
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .work {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 36px 0;
+  }
+  .work-num { padding-top: 0; }
+}
+
+/* ============================================================
+   Other work — compact list
+   ============================================================ */
+
+.compact-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.compact-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px;
+  align-items: center;
+  padding: 22px 0;
+  border-top: 1px solid var(--line);
+  transition: padding-left 0.5s var(--ease);
+}
+
+.compact-item:hover {
+  padding-left: 12px;
+}
+
+.compact-item:first-child {
+  border-top: none;
+}
+
+.compact-item h4 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 24px;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.compact-item p {
+  font-size: 14.5px;
+  color: var(--muted);
+  margin: 4px 0 0;
+  max-width: 600px;
+}
+
+.compact-item .year {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+@media (max-width: 640px) {
+  .compact-item {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .compact-item .year { order: -1; }
+}
+
+/* ============================================================
+   Stack
+   ============================================================ */
+
+.stack-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 48px 64px;
+}
+
+@media (max-width: 720px) {
+  .stack-grid { grid-template-columns: 1fr; gap: 36px; }
+}
+
+.stack-group h4 {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.stack-group ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.stack-group li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 0;
+  font-size: 15px;
+  border-bottom: 1px dashed var(--line-soft);
+}
+.stack-group li:last-child { border-bottom: none; }
+
+.stack-group li .note {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+  text-align: right;
+}
+
+/* ============================================================
+   Writing & Notes
+   ============================================================ */
+
+.writing-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.writing-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px;
+  align-items: baseline;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+  transition: padding-left 0.4s var(--ease);
+}
+
+.writing-item:first-child {
+  border-top: none;
+}
+
+.writing-item:hover {
+  padding-left: 12px;
+}
+
+.writing-item h4 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 23px;
+  margin: 0;
+  color: var(--fg);
+}
+
+.writing-item:hover h4 {
+  color: var(--accent);
+}
+
+.writing-item .pub {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* ============================================================
+   Improving / Focus
+   ============================================================ */
+
+.improving {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin-top: 8px;
+}
+
+@media (max-width: 760px) {
+  .improving { grid-template-columns: 1fr; }
+}
+
+.improving > div {
+  padding: 28px 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.improving .num {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--accent);
+  letter-spacing: 0.06em;
+  margin-bottom: 12px;
+}
+
+.improving h4 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 22px;
+  margin: 0 0 8px;
+  letter-spacing: -0.01em;
+}
+
+.improving p {
+  font-size: 14.5px;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* ============================================================
+   Contact
+   ============================================================ */
+
+.contact {
+  padding-bottom: clamp(110px, 15vh, 168px);
+}
+
+.contact h2 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(48px, 8vw, 92px);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  margin: 0 0 18px;
+  max-width: 900px;
+}
+
+.contact h2 .it {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.contact-sub {
+  font-size: 16.5px;
+  color: var(--fg-soft);
+  max-width: 580px;
+  margin: 0 0 42px;
+}
+
+.contact-links {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+}
+
+.contact-link {
+  display: grid;
+  grid-template-columns: 110px 1fr auto;
+  align-items: center;
+  gap: 24px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 18px;
+  position: relative;
+  transition: padding-left 0.5s var(--ease);
+}
+
+.contact-link:hover {
+  padding-left: 16px;
+}
+
+.contact-link .kind {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.contact-link .val {
+  font-family: var(--font-serif);
+  font-size: clamp(20px, 2.4vw, 28px);
+  letter-spacing: -0.01em;
+  color: var(--fg);
+  word-break: break-all;
+}
+
+.contact-link .arrow {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  color: var(--muted);
+  transition: transform 0.4s var(--ease), color 0.3s var(--ease);
+}
+
+.contact-link:hover .arrow {
+  transform: translate(3px, -3px);
+  color: var(--accent);
+}
+
+@media (max-width: 640px) {
+  .contact-link {
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+  }
+  .contact-link .kind { grid-column: 1 / -1; }
+}
+
+/* ============================================================
+   Footer
+   ============================================================ */
+
+.foot {
+  padding: 36px 0;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 640px) {
+  .foot {
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+  }
+}
+
+/* ============================================================
+   Scroll progress & Reveal
+   ============================================================ */
+
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: var(--accent);
+  width: 0%;
+  z-index: 60;
+  transition: width 0.1s linear;
+  pointer-events: none;
+}
+
+.fade-up {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.85s var(--ease), transform 0.85s var(--ease);
+}
+
+.fade-up.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.stagger > * {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.75s var(--ease), transform 0.75s var(--ease);
+}
+
+.stagger.in > * { opacity: 1; transform: translateY(0); }
+.stagger.in > *:nth-child(1) { transition-delay: 0.00s; }
+.stagger.in > *:nth-child(2) { transition-delay: 0.05s; }
+.stagger.in > *:nth-child(3) { transition-delay: 0.10s; }
+.stagger.in > *:nth-child(4) { transition-delay: 0.15s; }
+.stagger.in > *:nth-child(5) { transition-delay: 0.20s; }
+.stagger.in > *:nth-child(6) { transition-delay: 0.25s; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal-word > span { transform: none !important; }
+  .fade-up, .stagger > * { opacity: 1 !important; transform: none !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="progress" aria-hidden="true"></div>
+
+<header class="topbar" role="banner">
+  <div class="topbar-inner">
+    <a href="#top" class="brand" aria-label="Giriprasad Patil — home">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>Giriprasad</span>
+    </a>
+    <div class="nav-wrap">
+      <nav class="nav" aria-label="Section navigation">
+        <a href="#now">Now</a>
+        <a href="#experience">Experience</a>
+        <a href="#work">Work</a>
+        <a href="#stack">Stack</a>
+        <a href="#writing">Writing</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle color theme">Ink</button>
+    </div>
+  </div>
+</header>
+
+<main class="shell" id="top">
+
+  <!-- ============================== HERO ============================== -->
+  <section class="hero" id="hero">
+    <div class="eyebrow">
+      <span class="dot" aria-hidden="true"></span>
+      <span>Open to Backend / AI Engineering roles · <strong style="color:var(--fg);font-weight:500;">Immediate joiner</strong></span>
+    </div>
+
+    <h1>
+      <span class="reveal-word"><span>Giriprasad</span></span>
+      <span class="reveal-word"><span><em class="it">Patil.</em></span></span>
+    </h1>
+
+    <p class="hero-lede">
+      Software Engineer II (backend) with 3.3+ years building C#/.NET systems and real-time multiplayer servers — and the solo founder of ADAGuard.io.
+    </p>
+
+    <div class="hero-actions">
+      <a class="btn-primary" href="mailto:giriprasadpatil42@gmail.com">Get in touch ↗</a>
+      <a class="btn-secondary" href="Giriprasad_P_Backend_Engineer_Resume.pdf" download>Download résumé ↓</a>
+      <a class="btn-secondary" href="https://adaguard.io" target="_blank" rel="noopener">ADAGuard.io ↗</a>
+      <a class="btn-secondary" href="https://github.com/Giriprasad013-git" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+
+    <div class="hero-meta">
+      <span class="pair"><span>Based in</span><span>Bengaluru, IN</span></span>
+      <span class="pair"><span>Local time</span><span data-clock="">—</span></span>
+      <span class="pair"><span>Core stack</span><span>C# / .NET · Redis · AWS</span></span>
+    </div>
+  </section>
+
+  <!-- ============================== NOW ============================== -->
+  <section id="now">
+    <div class="section-head fade-up">
+      <div>
+        <div class="label">01 — Now</div>
+        <h2>What I'm <span class="it">currently</span> doing.</h2>
+      </div>
+      <div class="count">November 2026</div>
+    </div>
+
+    <div class="now-grid fade-up">
+      <p>
+        I’m an immediate joiner, looking for my next full-time Backend or AI Engineering role in Bengaluru or remote.
+      </p>
+      <p>
+        Outside of work, I run ADAGuard.io in production — its GitHub App pull-request checks and authenticated WCAG&nbsp;2.2 scanning — and I’m working through the GenAI stack: RAG, embeddings, and vector databases.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================== EXPERIENCE ============================== -->
+  <section id="experience">
+    <div class="section-head fade-up">
+      <div>
+        <div class="label">02 — Experience</div>
+        <h2>3.3+ years in <span class="it">production</span> backends.</h2>
+      </div>
+      <div class="count">2023 — Present</div>
+    </div>
+
+    <div class="exp-card fade-up">
+      <div class="exp-meta">
+        <div class="period">Jul 2023 — Present</div>
+        <div>Bengaluru, India</div>
+        <div>B.E. · Alva's Institute of Engineering &amp; Technology</div>
+      </div>
+      <div class="exp-body">
+        <h3>Software Engineer II (SDE-2)</h3>
+        <div class="company">Real-money gaming studio</div>
+        <ul class="exp-list">
+          <li><strong>Real-Money Multiplayer Engines:</strong> Architected reusable C#/.NET Core and WebSocket backends powering 9+ real-money Poker, Rummy, and Teen Patti variants with isolated room turn-serialization and Redis-backed state sync.</li>
+          <li><strong>Platform &amp; AI Tooling:</strong> Upgraded the backend codebase from .NET 8 to .NET 10, set the REST/WebSocket API templates used across production titles, and built an internal AI assistant on the Claude API that answers from company data through access-controlled tool calls.</li>
+          <li><strong>Infrastructure &amp; Cost Reduction:</strong> Engineered a custom matchmaking layer over PlayFab primitives and deployed containerized services on Docker and AWS GameLift.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== SELECTED WORK ============================== -->
+  <section id="work">
+    <div class="section-head fade-up">
+      <div>
+        <div class="label">03 — Selected work</div>
+        <h2>Six systems with a <span class="it">story</span> behind them.</h2>
+      </div>
+      <div class="count">06 featured</div>
+    </div>
+
+    <div class="work-list">
+
+      <!-- 01 ADAGuard -->
+      <article class="work fade-up">
+        <div class="work-num">01</div>
+        <div class="work-body">
+          <div class="work-head">
+            <h3>ADAGuard.io</h3>
+            <span class="work-tag">Founder · Built with AI coding tools</span>
+          </div>
+          <p class="work-summary">
+            An automated WCAG&nbsp;2.2 accessibility scanner that <em>scans behind login screens</em> and checks pull requests through a <em>GitHub App</em>. I built it with AI coding assistants writing most of the code — its Next.js front end and Python back end are outside my core stack — while I decided what to build, reviewed the work, and keep it running in production. Live with 27 GitHub App installations covering 850+ repositories, 220+ pull-request checks at a 3.9&nbsp;s median, 700+ monthly visitors, and 170+ scans by outside users in the last 90 days.
+          </p>
+          <div class="work-meta">
+            <span>Next.js · FastAPI</span>
+            <span>Playwright · axe-core</span>
+            <span>Redis queue · MongoDB Atlas</span>
+            <span>Railway · Vercel · Cloudflare R2</span>
+            <span>Steel · Resend</span>
+            <span>GitHub App · GitHub Action</span>
+            <span>40 of 55 WCAG 2.2 A/AA criteria automated</span>
+          </div>
+
+          <div class="work-links-row">
+            <a class="work-link" href="https://adaguard.io" target="_blank" rel="noopener">
+              <span>Visit adaguard.io</span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <div class="work-story">
+            <button class="work-story-toggle" aria-expanded="false" type="button">
+              <span class="chev" aria-hidden="true"></span>
+              <span class="label">Read how it works</span>
+            </button>
+            <div class="work-story-content">
+              <div class="work-story-inner">
+                <p>Most accessibility tools break the moment a page sits behind authentication or client-side routing. ADAGuard.io handles that: paste a URL, or log in once yourself in a remote browser, and the crawler walks the internal pages and produces a DOM-level <strong>WCAG 2.2</strong> report.</p>
+                <p>Each scan runs headless Chromium through Playwright with <strong>axe-core plus 21 custom checkers</strong> validated against the W3C ACT Rules — automating <strong>40 of the 55 WCAG 2.2 A/AA criteria</strong>, fully or partly. The rest need a person, and the report says so. A single-page check takes about 12&nbsp;s at the median.</p>
+                <p>The first version launched the browser inside the API process and broke under production container limits, so scanning moved to an <strong>asynchronous pipeline</strong>: the <strong>FastAPI</strong> service enqueues jobs on a <strong>Redis queue</strong>, a separate scan worker on Railway runs them, and progress streams back over Socket.IO. Results are stored in MongoDB Atlas, with scan bodies and screenshots in Cloudflare R2. The website and app are <strong>Next.js</strong> on Vercel, with a Vite/React admin panel beside them.</p>
+                <p>For scans behind a login, the user signs in themselves in a remote browser (<strong>Steel Cloud</strong>); ADAGuard captures the session, stores it encrypted, and never sees a password.</p>
+                <p>A <strong>GitHub App</strong> checks pull requests automatically and posts the results back — 220+ checks so far with a 3.9&nbsp;s median turnaround. There is also a GitHub Action for CI and a public REST API. Email runs on Resend, and an admin MCP server lets Claude read product metrics.</p>
+                <p><strong>How it was built:</strong> AI coding assistants wrote most of the code. My part was deciding what to build, directing and reviewing the AI's work, testing it, and keeping the service running in production.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 02 Internal AI Assistant -->
+      <article class="work fade-up">
+        <div class="work-num">02</div>
+        <div class="work-body">
+          <div class="work-head">
+            <h3>Internal AI Assistant</h3>
+            <span class="work-tag">GenAI · Claude API + Tool Calling</span>
+          </div>
+          <p class="work-summary">
+            An AI assistant built into the company’s <em>internal employee management software</em>, answering questions from <em>real company data</em> through <em>access-controlled tool calls</em> instead of raw database access.
+          </p>
+          <div class="work-meta">
+            <span>Claude API</span>
+            <span>Tool Calling</span>
+            <span>Access Control</span>
+            <span>OpenRouter</span>
+            <span>OpenAI-format Bridge</span>
+          </div>
+
+          <div class="work-story">
+            <button class="work-story-toggle" aria-expanded="false" type="button">
+              <span class="chev" aria-hidden="true"></span>
+              <span class="label">Read the architecture story</span>
+            </button>
+            <div class="work-story-content">
+              <div class="work-story-inner">
+                <p>The model doesn’t touch the database directly. I built a <strong>layer of database functions</strong> and gave them to the model as <strong>tools</strong>: the model decides which function to call, the backend runs it, and the result goes back to the model to form the answer. Access is controlled, so the assistant can only reach the data it is allowed to.</p>
+                <p>I also wrote a <strong>provider-bridging layer</strong> that normalizes OpenAI-compatible requests and responses across the Claude API and OpenRouter, so switching models is a configuration change, not a rewrite. The assistant works end to end inside the internal tool; it isn’t in active daily use yet.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 03 Card engine (poker) -->
+      <article class="work fade-up">
+        <div class="work-num">03</div>
+        <div class="work-body">
+          <div class="work-head">
+            <h3>Reusable Poker Game Engine</h3>
+            <span class="work-tag">Distributed Engine · 9 Variants</span>
+          </div>
+          <p class="work-summary">
+            A single configuration-driven Poker engine powering <em>nine game variants</em> (No-Limit, Pot-Limit, Razz, OFC). Built to <em>save 8–12 months</em> of duplicate backend development and later licensed to an external studio.
+          </p>
+          <div class="work-meta">
+            <span>C# / .NET Core</span>
+            <span>WebSockets</span>
+            <span>Redis</span>
+            <span>MySQL</span>
+            <span>PlayFab</span>
+            <span>Docker</span>
+          </div>
+
+          <div class="work-story">
+            <button class="work-story-toggle" aria-expanded="false" type="button">
+              <span class="chev" aria-hidden="true"></span>
+              <span class="label">Read the architecture story</span>
+            </button>
+            <div class="work-story-content">
+              <div class="work-story-inner">
+                <p>Instead of maintaining nine separate codebases, I grouped the variants into rule families (Pot-Limit, No-Limit, and special variants like Razz and Open-Face Chinese) driven by external configuration.</p>
+                <p>Each game room isolates its active state in memory/Redis with serialized turn execution per room ID so simultaneous player actions never race, while pot settlements commit atomically to the database. I also optimized WebSocket payload shapes to cut bandwidth under peak table concurrency, implemented threshold-based helper bots, and established the codebase as the studio's standardized multiplayer boilerplate.</p>
+                <p>On top of core play I built hand evaluation and pot splitting, tournaments, private tables, auto top-up, and matchmaking. Every hand is logged to MySQL for analytics and compliance, on a schema of 50+ tables tuned for frequent game-state updates.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 04 Unified Auth Service -->
+      <article class="work fade-up">
+        <div class="work-num">04</div>
+        <div class="work-body">
+          <div class="work-head">
+            <h3>Unified Auth &amp; OTP Platform</h3>
+            <span class="work-tag">Reusable Identity · 7 Login Methods</span>
+          </div>
+          <p class="work-summary">
+            A drop-in identity service supporting <em>seven authentication flows</em>, <em>five pluggable SMS providers</em>, Redis-backed OTP rate limiting with progressive cooldowns, and single-device session enforcement.
+          </p>
+          <div class="work-meta">
+            <span>C# / .NET</span>
+            <span>MySQL · Dapper</span>
+            <span>Redis</span>
+            <span>JWT</span>
+            <span>Docker</span>
+          </div>
+
+          <div class="work-story">
+            <button class="work-story-toggle" aria-expanded="false" type="button">
+              <span class="chev" aria-hidden="true"></span>
+              <span class="label">Read the architecture story</span>
+            </button>
+            <div class="work-story-content">
+              <div class="work-story-inner">
+                <p>Built to eliminate repeated auth boilerplate across projects — exposing a compact API surface for <strong>guest, email, mobile OTP, Google, Facebook, Apple, and silent token refresh</strong>.</p>
+                <p>OTPs live in Redis with a 10-minute TTL, per-identifier rate limits, progressive resend cooldowns (30s → 60s → 90s → 1-hour lockout), and automatic invalidation after 4 failed attempts. SMS delivery routes through a composite provider adapter (<strong>Twilio, 2Factor, Mtalkz, Amazon SNS</strong>) swappable via environment configuration.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 05 Slot Game -->
+      <article class="work fade-up">
+        <div class="work-num">05</div>
+        <div class="work-body">
+          <div class="work-head">
+            <h3>Full-Stack Slot Game <span style="color:var(--muted);font-style:italic;font-size:0.7em;">(Huff &amp; Puff)</span></h3>
+            <span class="work-tag">Built with AI · 3-Day Sprint</span>
+          </div>
+          <p class="work-summary">
+            A complete casino slot game — <em>client renderer and RNG backend, end to end</em> — built with AI from my spec in <em>three days</em>, including the art integration and payout (RTP) settings that can be tuned in the backend.
+          </p>
+          <div class="work-meta">
+            <span>Node.js · TypeScript</span>
+            <span>Fastify · PostgreSQL</span>
+            <span>Canvas 2D</span>
+            <span>Cryptographic RNG</span>
+            <span>Calibrated RTP</span>
+          </div>
+
+          <div class="work-story">
+            <button class="work-story-toggle" aria-expanded="false" type="button">
+              <span class="chev" aria-hidden="true"></span>
+              <span class="label">Read the architecture story</span>
+            </button>
+            <div class="work-story-content">
+              <div class="work-story-inner">
+                <p>Front-loaded the specification: locked down every reel state, paytable rule, RTP math table, and server message contract before generating implementation code.</p>
+                <p>AI wrote the implementation from that spec: the game client, the art pulled in from the layered Photoshop file, and a backend where the payout (RTP) settings can be adjusted. The complete, playable game was done in three days.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 06 Teen Patti -->
+      <article class="work fade-up">
+        <div class="work-num">06</div>
+        <div class="work-body">
+          <div class="work-head">
+            <h3>Teen Patti Game Engine &amp; Custom Matchmaker</h3>
+            <span class="work-tag">Legacy Rescue · Cost Optimization</span>
+          </div>
+          <p class="work-summary">
+            Refactored an incomplete legacy codebase into a production engine supporting four game modes, backed by a <em>custom matchmaking layer</em> over PlayFab that cut recurring infrastructure spend.
+          </p>
+          <div class="work-meta">
+            <span>C# / .NET</span>
+            <span>Cryptographic RNG</span>
+            <span>PlayFab</span>
+            <span>Custom Matchmaking</span>
+          </div>
+
+          <div class="work-story">
+            <button class="work-story-toggle" aria-expanded="false" type="button">
+              <span class="chev" aria-hidden="true"></span>
+              <span class="label">Read the architecture story</span>
+            </button>
+            <div class="work-story-content">
+              <div class="work-story-inner">
+                <p>Inherited a partially built codebase, untangled state coupling, and completed four variants in a single engine — cryptographic deck shuffling, hand evaluation, dealer rotation, and turn timers.</p>
+                <p>Replaced expensive out-of-the-box PlayFab matchmaking calls with a lightweight custom queueing layer on top of PlayFab primitives, keeping match latency low while cutting operational costs.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============================== ALSO BUILT ============================== -->
+  <section id="also">
+    <div class="section-head fade-up">
+      <div>
+        <div class="label">04 — Also built</div>
+        <h2>Other systems I've <span class="it">shipped.</span></h2>
+      </div>
+    </div>
+
+    <div class="compact-list stagger">
+      <div class="compact-item">
+        <div>
+          <h4>Rummy Game Engine</h4>
+          <p>Modular engine for 4 Rummy variants with external configuration, avoiding ~4 months of cross-game rework.</p>
+        </div>
+        <span class="year">C# · Reusable</span>
+      </div>
+
+      <div class="compact-item">
+        <div>
+          <h4>Multiplayer Online Battle Arena (MOBA) Backend</h4>
+          <p>Room-based 3v3 / 4v4 matchmaking and session lifecycle on AWS GameLift, built generic for multi-title reuse.</p>
+        </div>
+        <span class="year">C# · AWS GameLift</span>
+      </div>
+
+      <div class="compact-item">
+        <div>
+          <h4>Real-Money Casual Arcade</h4>
+          <p>AES-256 encrypted client-server protocol, server-side anti-cheat validation, and tamper-resistant gameplay routing.</p>
+        </div>
+        <span class="year">Security · Anti-Cheat</span>
+      </div>
+
+      <div class="compact-item">
+        <div>
+          <h4>Virtual World Social Platform</h4>
+          <p>Scalable backend with REST, scheduled workers, and Pub/Sub messaging — multi-channel auth, 1:1 &amp; global chat, and notifications.</p>
+        </div>
+        <span class="year">Node.js · PubNub</span>
+      </div>
+
+      <div class="compact-item">
+        <div>
+          <h4>Virtual Cinema Platform</h4>
+          <p>Multi-room cinema where a new 100-seat theater opens automatically when one fills, with real-time presence and private &amp; lobby chat across the Unity client, C# backend, and web app.</p>
+        </div>
+        <span class="year">C# · PubNub</span>
+      </div>
+
+      <div class="compact-item">
+        <div>
+          <h4>In-Game Economy &amp; Marketplace</h4>
+          <p>Player inventory, an in-game marketplace, jackpot reward distribution, and event-driven notifications.</p>
+        </div>
+        <span class="year">C# / .NET · Redis</span>
+      </div>
+
+      <div class="compact-item">
+        <div>
+          <h4>Social Casino Backend</h4>
+          <p>Full backend in two months: database migrations, socket layer, Facebook / Google / Apple sign-in, a referral system, and a Redis-cached real-time leaderboard.</p>
+        </div>
+        <span class="year">Node.js · Express</span>
+      </div>
+
+      <div class="compact-item">
+        <div>
+          <h4>Rummy Tournament Service</h4>
+          <p>Tournament management with matchmaking and social sign-in, delivered in one month.</p>
+        </div>
+        <span class="year">Node.js · MySQL</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== STACK ============================== -->
+  <section id="stack">
+    <div class="section-head fade-up">
+      <div>
+        <div class="label">05 — Stack</div>
+        <h2>The tools I <span class="it">reach for.</span></h2>
+      </div>
+      <div class="count">Production &amp; side projects</div>
+    </div>
+
+    <div class="stack-grid stagger">
+
+      <div class="stack-group">
+        <h4>Languages &amp; core</h4>
+        <ul>
+          <li><span>C# (primary)</span><span class="note">.NET 8 / .NET 10, ASP.NET Core Web API</span></li>
+          <li><span>JavaScript &amp; Node.js</span><span class="note">REST APIs, backend services</span></li>
+          <li><span>SQL</span><span class="note">EF Core, LINQ</span></li>
+        </ul>
+      </div>
+
+      <div class="stack-group">
+        <h4>Backend &amp; architecture</h4>
+        <ul>
+          <li><span>RESTful APIs &amp; WebSockets</span><span class="note">Real-time multiplayer backends</span></li>
+          <li><span>Microservices</span><span class="note">Distributed systems, system design</span></li>
+        </ul>
+      </div>
+
+      <div class="stack-group">
+        <h4>Databases &amp; caching</h4>
+        <ul>
+          <li><span>Redis</span><span class="note">Distributed locks, Pub/Sub, message queues, caching</span></li>
+          <li><span>MySQL</span><span class="note">Relational database</span></li>
+          <li><span>MongoDB</span><span class="note">Document store</span></li>
+        </ul>
+      </div>
+
+      <div class="stack-group">
+        <h4>Cloud &amp; DevOps</h4>
+        <ul>
+          <li><span>AWS</span><span class="note">Lambda, SQS, SNS, S3, GameLift</span></li>
+          <li><span>Azure PlayFab</span><span class="note">Multiplayer backend services</span></li>
+          <li><span>Docker &amp; CI/CD</span><span class="note">Containerized services, xUnit tests</span></li>
+        </ul>
+      </div>
+
+      <div class="stack-group">
+        <h4>AI engineering</h4>
+        <ul>
+          <li><span>LLM integrations</span><span class="note">Claude API, OpenRouter</span></li>
+          <li><span>Tool calling</span><span class="note">Access-controlled database function tools</span></li>
+          <li><span>RAG</span><span class="note">Retrieval-augmented generation</span></li>
+          <li><span>Claude Code &amp; Playwright</span><span class="note">AI-assisted development, browser automation</span></li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================== WRITING ============================== -->
+  <section id="writing">
+    <div class="section-head fade-up">
+      <div>
+        <div class="label">06 — Writing</div>
+        <h2>Notes on <span class="it">accessibility</span> &amp; engineering.</h2>
+      </div>
+      <div class="count">Articles</div>
+    </div>
+
+    <div class="writing-list stagger">
+      <a class="writing-item" href="https://dev.to/giriprasad_patil_c2719c67/dark-mode-accessibility-why-a-theme-toggle-doesnt-satisfy-wcag-contrast-21ni" target="_blank" rel="noopener">
+        <h4>Dark Mode Accessibility: Why a Theme Toggle Doesn’t Satisfy WCAG Contrast</h4>
+        <span class="pub">Dev.to ↗</span>
+      </a>
+      <a class="writing-item" href="https://dev.to/giriprasad_patil_c2719c67/4-accessibility-mistakes-ai-coding-assistants-make-and-how-to-catch-them-19n" target="_blank" rel="noopener">
+        <h4>4 Accessibility Mistakes AI Coding Assistants Make, and How to Catch Them</h4>
+        <span class="pub">Dev.to ↗</span>
+      </a>
+      <a class="writing-item" href="https://dev.to/giriprasad_patil_c2719c67/a-perfect-automated-accessibility-score-doesnt-test-these-4-things-k1p" target="_blank" rel="noopener">
+        <h4>A Perfect Automated Accessibility Score Doesn’t Test These 4 Things</h4>
+        <span class="pub">Dev.to ↗</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============================== FOCUS ============================== -->
+  <section id="improving">
+    <div class="section-head fade-up">
+      <div>
+        <div class="label">07 — Focus</div>
+        <h2>What I'm <span class="it">focused</span> on next.</h2>
+      </div>
+    </div>
+
+    <div class="improving stagger">
+      <div>
+        <div class="num">01</div>
+        <h4>Backend &amp; AI Engineering Roles</h4>
+        <p>Joining a strong engineering team in Bengaluru or remote where I can own high-throughput C#/.NET systems, distributed APIs, or AI-enabled backend infrastructure.</p>
+      </div>
+      <div>
+        <div class="num">02</div>
+        <h4>Growing ADAGuard.io</h4>
+        <p>Refining the GitHub App pull-request checks, expanding automated WCAG 2.2 coverage, and growing organic developer adoption.</p>
+      </div>
+      <div>
+        <div class="num">03</div>
+        <h4>GenAI Engineering</h4>
+        <p>Learning the full GenAI stack — RAG, embeddings and chunking, vector databases, LangChain and LangGraph — on top of the tool-calling work from the internal assistant.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== CONTACT ============================== -->
+  <section id="contact" class="contact">
+    <h2 class="fade-up">Let's <span class="it">talk.</span></h2>
+    <p class="contact-sub fade-up">
+      Hiring for a Backend Engineer (C# / .NET) or AI Engineer role? I can join immediately. Email is the fastest way to reach me.
+    </p>
+
+    <div class="contact-links stagger">
+      <a class="contact-link" href="mailto:giriprasadpatil42@gmail.com">
+        <span class="kind">Email</span>
+        <span class="val">giriprasadpatil42@gmail.com</span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="contact-link" href="Giriprasad_P_Backend_Engineer_Resume.pdf" download>
+        <span class="kind">Résumé</span>
+        <span class="val">Download PDF</span>
+        <span class="arrow" aria-hidden="true">↓</span>
+      </a>
+      <a class="contact-link" href="https://in.linkedin.com/in/giriprasad-patil-443a7a206" target="_blank" rel="noopener">
+        <span class="kind">LinkedIn</span>
+        <span class="val">giriprasad-patil</span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="contact-link" href="https://github.com/Giriprasad013-git" target="_blank" rel="noopener">
+        <span class="kind">GitHub</span>
+        <span class="val">@Giriprasad013-git</span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="contact-link" href="https://adaguard.io" target="_blank" rel="noopener">
+        <span class="kind">SaaS</span>
+        <span class="val">adaguard.io</span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>© 2026 Giriprasad Patil</span>
+    <span>Bengaluru, India</span>
+  </footer>
+
+</main>
+
+<script>
+(function () {
+  const progress = document.querySelector('.progress');
+  const topbar = document.querySelector('.topbar');
+  const navLinks = Array.from(document.querySelectorAll('.nav a[href^="#"]'));
+  const sections = navLinks
+    .map((l) => document.querySelector(l.getAttribute('href')))
+    .filter(Boolean);
+
+  requestAnimationFrame(() => document.body.classList.add('loaded'));
+
+  function onScroll() {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+    if (progress) progress.style.width = pct + '%';
+    if (topbar) topbar.classList.toggle('scrolled', window.scrollY > 24);
+  }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  const revealIO = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          revealIO.unobserve(e.target);
+        }
+      });
+    },
+    { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
+  );
+  document.querySelectorAll('.fade-up, .stagger').forEach((el) => revealIO.observe(el));
+
+  const activeIO = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const id = '#' + entry.target.id;
+          navLinks.forEach((l) => {
+            l.classList.toggle('active', l.getAttribute('href') === id);
+          });
+        }
+      });
+    },
+    { rootMargin: '-40% 0px -55% 0px', threshold: 0 }
+  );
+  sections.forEach((s) => activeIO.observe(s));
+
+  document.querySelectorAll('.work-story').forEach((wrap) => {
+    const btn = wrap.querySelector('.work-story-toggle');
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      wrap.toggleAttribute('open');
+      const open = wrap.hasAttribute('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      const label = btn.querySelector('.label');
+      if (label) label.textContent = open ? label.textContent.replace(/^Read/, 'Hide') : label.textContent.replace(/^Hide/, 'Read');
+    });
+  });
+
+  const clock = document.querySelector('[data-clock]');
+  if (clock) {
+    const tick = () => {
+      const t = new Date().toLocaleTimeString('en-IN', {
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false,
+        timeZone: 'Asia/Kolkata',
+      });
+      clock.textContent = t + ' IST';
+    };
+    tick();
+    setInterval(tick, 30000);
+  }
+
+  const themeBtn = document.getElementById('themeToggle');
+  const root = document.documentElement;
+  let saved = null;
+  try { saved = localStorage.getItem('gp-theme'); } catch (e) {}
+  if (saved === 'ink') {
+    root.setAttribute('data-theme', 'ink');
+    if (themeBtn) themeBtn.textContent = 'Paper';
+  }
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      const isInk = root.getAttribute('data-theme') === 'ink';
+      if (isInk) {
+        root.removeAttribute('data-theme');
+        themeBtn.textContent = 'Ink';
+        try { localStorage.setItem('gp-theme', 'paper'); } catch (e) {}
+      } else {
+        root.setAttribute('data-theme', 'ink');
+        themeBtn.textContent = 'Paper';
+        try { localStorage.setItem('gp-theme', 'ink'); } catch (e) {}
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>
