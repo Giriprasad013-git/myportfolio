@@ -715,6 +715,40 @@ section:first-of-type {
   transform: translate(2px, -2px);
 }
 
+/* Project screenshots */
+.work-shots {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 10px 0 4px;
+  max-width: 760px;
+}
+.work-shots a {
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--bg-soft);
+  transition: border-color 0.3s var(--ease), transform 0.4s var(--ease);
+}
+.work-shots a:first-child { grid-column: 1 / -1; }
+.work-shots a:hover { border-color: var(--accent); transform: translateY(-2px); }
+.work-shots a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.work-shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.work-shots a:not(:first-child) img {
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+  background: #0b0b0b;
+}
+@media (max-width: 640px) {
+  .work-shots { grid-template-columns: 1fr; }
+  .work-shots a:not(:first-child) img { aspect-ratio: auto; }
+}
+
 /* Expandable story */
 .work-story {
   margin-top: 4px;
@@ -1285,7 +1319,7 @@ section:first-of-type {
             <span class="work-tag">Founder · Built with AI coding tools</span>
           </div>
           <p class="work-summary">
-            An automated WCAG&nbsp;2.2 accessibility scanner that <em>scans behind login screens</em> and checks pull requests through a <em>GitHub App</em>. I built it with AI coding assistants writing most of the code — its Next.js front end and Python back end are outside my core stack — while I decided what to build, reviewed the work, and keep it running in production. Live with 27 GitHub App installations covering 850+ repositories, 220+ pull-request checks at a 3.9&nbsp;s median, 700+ monthly visitors, and 170+ scans by outside users in the last 90 days.
+            An automated WCAG&nbsp;2.2 accessibility checker that shows <em>each failing element with a screenshot</em>, the rule it fails and, for the common problems, <em>the fix written for that page</em>. It scans behind login screens and checks pull requests through a <em>GitHub App</em>. I built it with AI coding assistants writing most of the code — its Next.js front end and Python back end are outside my core stack — while I decided what to build, reviewed the work, and keep it running in production. Live with 30 GitHub App installations covering 970+ repositories, 220+ pull-request checks at a 4&nbsp;s median, 850+ visitors in the last 30 days, and 180+ scans by outside users in the last 90 days.
           </p>
           <div class="work-meta">
             <span>Next.js · FastAPI</span>
@@ -1293,6 +1327,7 @@ section:first-of-type {
             <span>Redis queue · MongoDB Atlas</span>
             <span>Railway · Vercel · Cloudflare R2</span>
             <span>Steel · Resend</span>
+            <span>Dodo Payments</span>
             <span>GitHub App · GitHub Action</span>
             <span>40 of 55 WCAG 2.2 A/AA criteria automated</span>
           </div>
@@ -1301,6 +1336,18 @@ section:first-of-type {
             <a class="work-link" href="https://adaguard.io" target="_blank" rel="noopener">
               <span>Visit adaguard.io</span>
               <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <div class="work-shots">
+            <a href="images/adaguard-home.jpg" target="_blank" rel="noopener" aria-label="ADAGuard home page, full size">
+              <img src="images/adaguard-home.jpg" width="1600" height="1000" loading="lazy" decoding="async" alt="ADAGuard home page: a box to paste a website address and check one page free, beside an example report.">
+            </a>
+            <a href="images/adaguard-report.jpg" target="_blank" rel="noopener" aria-label="ADAGuard sample report, full size">
+              <img src="images/adaguard-report.jpg" width="1600" height="727" loading="lazy" decoding="async" alt="ADAGuard sample report: score 51 out of 100, problems listed by WCAG criterion and severity, and a contrast fix for one element.">
+            </a>
+            <a href="images/adaguard-pricing.jpg" target="_blank" rel="noopener" aria-label="ADAGuard pricing page, full size">
+              <img src="images/adaguard-pricing.jpg" width="1600" height="1000" loading="lazy" decoding="async" alt="ADAGuard pricing page: a free plan and three paid plans.">
             </a>
           </div>
 
@@ -1315,7 +1362,9 @@ section:first-of-type {
                 <p>Each scan runs headless Chromium through Playwright with <strong>axe-core plus 21 custom checkers</strong> validated against the W3C ACT Rules — automating <strong>40 of the 55 WCAG 2.2 A/AA criteria</strong>, fully or partly. The rest need a person, and the report says so. A single-page check takes about 12&nbsp;s at the median.</p>
                 <p>The first version launched the browser inside the API process and broke under production container limits, so scanning moved to an <strong>asynchronous pipeline</strong>: the <strong>FastAPI</strong> service enqueues jobs on a <strong>Redis queue</strong>, a separate scan worker on Railway runs them, and progress streams back over Socket.IO. Results are stored in MongoDB Atlas, with scan bodies and screenshots in Cloudflare R2. The website and app are <strong>Next.js</strong> on Vercel, with a Vite/React admin panel beside them.</p>
                 <p>For scans behind a login, the user signs in themselves in a remote browser (<strong>Steel Cloud</strong>); ADAGuard captures the session, stores it encrypted, and never sees a password.</p>
-                <p>A <strong>GitHub App</strong> checks pull requests automatically and posts the results back — 220+ checks so far with a 3.9&nbsp;s median turnaround. There is also a GitHub Action for CI and a public REST API. Email runs on Resend, and an admin MCP server lets Claude read product metrics.</p>
+                <p>Each failing element is photographed during the scan from one full-page screenshot, ringed on the picture, and shown beside its WCAG criterion; for common problems (contrast, alt text, labels, link names) the fix is written from the element itself. Reports download as PDFs, and agencies can put their own logo on them.</p>
+                <p>Plans and a one-off full-site check are billed through <strong>Dodo Payments</strong>, with webhooks keeping plans in sync. Sign-in supports two-factor on every path, security events go to an audit log, and every fetch of a URL a stranger chose goes through an egress proxy that refuses private and internal addresses (SSRF protection).</p>
+                <p>A <strong>GitHub App</strong> checks pull requests automatically and posts the results back — 220+ checks so far with a 4&nbsp;s median turnaround. There is also a GitHub Action for CI and a public REST API. Email runs on Resend, and an admin MCP server lets Claude read product metrics.</p>
                 <p><strong>How it was built:</strong> AI coding assistants wrote most of the code. My part was deciding what to build, directing and reviewing the AI's work, testing it, and keeping the service running in production.</p>
               </div>
             </div>
